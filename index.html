@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TaskFlow — A kinetic task management app with brutalist typography, bold design, and seamless productivity.">
+  <title>TaskFlow — Kinetic Task Management</title>
+
+  <!-- Preconnect to Google Fonts for faster loading -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Noise Texture Overlay -->
+  <svg class="noise-overlay" aria-hidden="true">
+    <title>Background texture</title>
+    <filter id="noiseFilter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#noiseFilter)"/>
+  </svg>
+
+  <!-- ═══════════════════════════════════════════════════════
+       HEADER
+       ═══════════════════════════════════════════════════════ -->
+  <header class="header landing-header" id="header">
+    <a href="index.html" class="header-logo" aria-label="TaskFlow Home">
+      TASKFLOW<span class="logo-dot">.</span>
+    </a>
+    <div class="header-actions">
+      <a href="signin.html" class="btn btn-ghost" id="navSignIn">SIGN IN</a>
+      <a href="signup.html" class="btn btn-outline" id="navSignUp">GET STARTED</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Switch to light theme" type="button">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="square" aria-hidden="true">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="square" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════
+       HERO
+       ═══════════════════════════════════════════════════════ -->
+  <main>
+    <section class="hero reveal" id="hero">
+      <div class="container">
+        <h1 class="hero-title">
+          GET<br>
+          THINGS<br>
+          <span class="accent">DONE.</span>
+        </h1>
+        <p class="hero-sub">
+          A brutalist task manager built for students, interns, and builders who move fast. 
+          No fluff. No frameworks. Just pure productivity with style.
+        </p>
+        <div class="hero-actions">
+          <a href="signup.html" class="btn btn-primary" id="heroGetStarted">
+            <span class="btn-icon" aria-hidden="true">✦</span> GET STARTED — IT'S FREE
+          </a>
+          <a href="#features" class="btn btn-outline" id="heroLearnMore">SEE FEATURES ↓</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="hero-stat-number" id="statTasks">∞</span>
+            <span class="hero-stat-label">TASKS</span>
+          </div>
+          <span class="hero-stat-divider">✦</span>
+          <div class="hero-stat">
+            <span class="hero-stat-number">0</span>
+            <span class="hero-stat-label">DEPENDENCIES</span>
+          </div>
+          <span class="hero-stat-divider">✦</span>
+          <div class="hero-stat">
+            <span class="hero-stat-number">&lt;1s</span>
+            <span class="hero-stat-label">LOAD TIME</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+         SCROLLING BANNER
+         ═══════════════════════════════════════════════════════ -->
+    <section class="marquee-section" aria-label="Scrolling banner">
+      <div class="marquee-container">
+        <div class="marquee-track">
+          <span class="marquee-content">
+            <span class="marquee-item"><span class="marquee-label">CATEGORIES</span></span>
+            <span class="marquee-separator">✦</span>
+            <span class="marquee-item"><span class="marquee-label">DUE DATES</span></span>
+            <span class="marquee-separator">✦</span>
+            <span class="marquee-item"><span class="marquee-label">PROGRESS TRACKING</span></span>
+            <span class="marquee-separator">✦</span>
+            <span class="marquee-item"><span class="marquee-label">DARK MODE</span></span>
+            <span class="marquee-separator">✦</span>
+            <span class="marquee-item"><span class="marquee-label">SEARCH</span></span>
+            <span class="marquee-separator">✦</span>
+            <span class="marquee-item"><span class="marquee-label">UNDO DELETE</span></span>
+            <span class="marquee-separator">✦</span>
+            <span class="marquee-item"><span class="marquee-label">KEYBOARD SHORTCUTS</span></span>
+            <span class="marquee-separator">—</span>
+          </span>
+          <span class="marquee-content" aria-hidden="true">
+            <span class="marquee-item"><span class="marquee-label">CATEGORIES</span></span>
+            <span class="marquee-separator">✦</span>
+            <span class="marquee-item"><span class="marquee-label">DUE DATES</span></span>
+            <span class="marquee-separator">✦</span>
+            <span class="marquee-item"><span class="marquee-label">PROGRESS TRACKING</span></span>
+            <span class="marquee-separator">✦</span>
+            <span class="marquee-item"><span class="marquee-label">DARK MODE</span></span>
+            <span class="marquee-separator">✦</span>
+            <span class="marquee-item"><span class="marquee-label">SEARCH</span></span>
+            <span class="marquee-separator">✦</span>
+            <span class="marquee-item"><span class="marquee-label">UNDO DELETE</span></span>
+            <span class="marquee-separator">✦</span>
+            <span class="marquee-item"><span class="marquee-label">KEYBOARD SHORTCUTS</span></span>
+            <span class="marquee-separator">—</span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+         FEATURES
+         ═══════════════════════════════════════════════════════ -->
+    <section class="features-section reveal" id="features">
+      <div class="container">
+        <h2 class="section-title">
+          WHY<br>
+          TASK<span class="accent">FLOW</span>?
+        </h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <span class="bg-number">01</span>
+            <h3>INSTANT CAPTURE</h3>
+            <p>Add tasks in under a second. Hit Enter and move on. Your flow state stays intact.</p>
+          </div>
+          <div class="feature-card">
+            <span class="bg-number">02</span>
+            <h3>SMART CATEGORIES</h3>
+            <p>Study, Internship, Personal — color-coded pills that make visual scanning effortless.</p>
+          </div>
+          <div class="feature-card">
+            <span class="bg-number">03</span>
+            <h3>DUE DATE TRACKING</h3>
+            <p>Overdue tasks glow red. Due-today gets amber. You never miss a deadline again.</p>
+          </div>
+          <div class="feature-card">
+            <span class="bg-number">04</span>
+            <h3>LIVE PROGRESS</h3>
+            <p>A massive percentage counter and animated bar that updates as you check things off.</p>
+          </div>
+          <div class="feature-card">
+            <span class="bg-number">05</span>
+            <h3>DARK · LIGHT</h3>
+            <p>One click. The entire interface morphs. Your preference is remembered forever.</p>
+          </div>
+          <div class="feature-card">
+            <span class="bg-number">06</span>
+            <h3>ZERO FRAMEWORKS</h3>
+            <p>Pure HTML, CSS, and JavaScript. No build tools. No node_modules. Opens in any browser.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+         HOW IT WORKS
+         ═══════════════════════════════════════════════════════ -->
+    <section class="steps-section reveal" id="howItWorks">
+      <div class="container">
+        <h2 class="section-title">
+          HOW IT<br>
+          <span class="accent">WORKS.</span>
+        </h2>
+        <div class="steps-list">
+          <div class="step-row">
+            <span class="step-num">01</span>
+            <span class="step-title">SIGN UP IN 5 SECONDS</span>
+          </div>
+          <div class="step-row">
+            <span class="step-num">02</span>
+            <span class="step-title">TYPE YOUR TASK & HIT ENTER</span>
+          </div>
+          <div class="step-row">
+            <span class="step-num">03</span>
+            <span class="step-title">TAG WITH CATEGORY & DUE DATE</span>
+          </div>
+          <div class="step-row">
+            <span class="step-num">04</span>
+            <span class="step-title">CHECK OFF AS YOU COMPLETE</span>
+          </div>
+          <div class="step-row">
+            <span class="step-num">05</span>
+            <span class="step-title">WATCH YOUR PROGRESS CLIMB</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+         TESTIMONIALS MARQUEE
+         ═══════════════════════════════════════════════════════ -->
+    <section class="testimonial-marquee reveal" aria-label="Testimonials">
+      <div class="marquee-container">
+        <div class="marquee-track" style="animation-duration: 50s;">
+          <span class="marquee-content" style="gap: 0; padding-right: 0;">
+            <div class="testimonial-card">
+              <blockquote class="testimonial-quote">"Finally, a task app that doesn't try to be Jira. Clean, fast, and it just works."</blockquote>
+              <cite class="testimonial-author">— PRIYA S., CS STUDENT</cite>
+            </div>
+            <div class="testimonial-card">
+              <blockquote class="testimonial-quote">"The brutalist design is chef's kiss. I actually enjoy opening my to-do list now."</blockquote>
+              <cite class="testimonial-author">— ALEX M., DESIGN INTERN</cite>
+            </div>
+            <div class="testimonial-card">
+              <blockquote class="testimonial-quote">"Overdue highlighting saved my internship presentation. Literally turned red the night before."</blockquote>
+              <cite class="testimonial-author">— RAHUL K., SOFTWARE INTERN</cite>
+            </div>
+            <div class="testimonial-card">
+              <blockquote class="testimonial-quote">"No login walls, no premium tiers. Just a beautiful task manager that respects my time."</blockquote>
+              <cite class="testimonial-author">— SARAH L., FREELANCER</cite>
+            </div>
+          </span>
+          <span class="marquee-content" aria-hidden="true" style="gap: 0; padding-right: 0;">
+            <div class="testimonial-card">
+              <blockquote class="testimonial-quote">"Finally, a task app that doesn't try to be Jira. Clean, fast, and it just works."</blockquote>
+              <cite class="testimonial-author">— PRIYA S., CS STUDENT</cite>
+            </div>
+            <div class="testimonial-card">
+              <blockquote class="testimonial-quote">"The brutalist design is chef's kiss. I actually enjoy opening my to-do list now."</blockquote>
+              <cite class="testimonial-author">— ALEX M., DESIGN INTERN</cite>
+            </div>
+            <div class="testimonial-card">
+              <blockquote class="testimonial-quote">"Overdue highlighting saved my internship presentation. Literally turned red the night before."</blockquote>
+              <cite class="testimonial-author">— RAHUL K., SOFTWARE INTERN</cite>
+            </div>
+            <div class="testimonial-card">
+              <blockquote class="testimonial-quote">"No login walls, no premium tiers. Just a beautiful task manager that respects my time."</blockquote>
+              <cite class="testimonial-author">— SARAH L., FREELANCER</cite>
+            </div>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+         CTA
+         ═══════════════════════════════════════════════════════ -->
+    <section class="cta-section reveal" id="cta">
+      <div class="container">
+        <h2 class="cta-title">START<br>NOW.</h2>
+        <a href="signup.html" class="btn btn-outline" id="ctaGetStarted">
+          <span class="btn-icon" aria-hidden="true">✦</span> CREATE FREE ACCOUNT
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════
+       FOOTER
+       ═══════════════════════════════════════════════════════ -->
+  <footer class="landing-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>TASKFLOW<span class="logo-dot" style="color: var(--accent);">.</span></h4>
+          <div class="footer-links">
+            <span style="color: var(--muted-fg); font-size: 0.85rem;">Built with precision.<br>No frameworks. No excuses.</span>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>PRODUCT</h4>
+          <div class="footer-links">
+            <a href="#features">Features</a>
+            <a href="#howItWorks">How It Works</a>
+            <a href="signup.html">Get Started</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>STACK</h4>
+          <div class="footer-links">
+            <a href="#">HTML5</a>
+            <a href="#">CSS3 Variables</a>
+            <a href="#">Vanilla ES6+</a>
+            <a href="#">LocalStorage</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>CONNECT</h4>
+          <div class="footer-links">
+            <a href="#">GitHub</a>
+            <a href="#">LinkedIn</a>
+            <a href="#">Portfolio</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer" style="border-top: 2px solid var(--border); padding-top: var(--space-8);">
+        <span class="footer-text">© 2026 TASKFLOW ✦ SAM AI TECHNOLOGIES INTERNSHIP</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="auth.js"></script>
+  <script src="landing.js"></script>
+</body>
+</html>

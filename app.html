@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TaskFlow — A kinetic task management app with brutalist typography and bold design.">
+  <title>TaskFlow — Task Manager</title>
+
+  <!-- Preconnect to Google Fonts for faster loading -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Skip Navigation Link -->
+  <a href="#main" class="skip-link">SKIP TO CONTENT</a>
+
+  <!-- Noise Texture Overlay -->
+  <svg class="noise-overlay" aria-hidden="true">
+    <title>Background texture</title>
+    <filter id="noiseFilter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#noiseFilter)"/>
+  </svg>
+
+  <!-- ═══════════════════════════════════════════════════════
+       HEADER
+       ═══════════════════════════════════════════════════════ -->
+  <header class="header" id="header">
+    <a href="index.html" class="header-logo" aria-label="TaskFlow Home">
+      TASKFLOW<span class="logo-dot">.</span>
+    </a>
+    <div class="header-actions">
+      <span class="header-user" id="headerUser"></span>
+      <button class="btn btn-ghost btn-signout" id="signOutBtn" type="button">SIGN OUT</button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Switch to light theme" type="button">
+        <!-- Sun icon (visible in dark mode — click to go light) -->
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="square" aria-hidden="true">
+        <circle cx="12" cy="12" r="5"/>
+        <line x1="12" y1="1" x2="12" y2="3"/>
+        <line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/>
+        <line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+      <!-- Moon icon (visible in light mode — click to go dark) -->
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="square" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+    </button>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════
+       MAIN CONTENT
+       ═══════════════════════════════════════════════════════ -->
+  <main id="main">
+
+    <!-- ── Stats Marquee Band ──────────────────────────────── -->
+    <section class="marquee-section" aria-label="Task statistics">
+      <div class="marquee-container">
+        <div class="marquee-track" id="statsMarquee">
+          <!-- Content block 1 (live) -->
+          <span class="marquee-content" id="marqueeContent1">
+            <span class="marquee-item">
+              <span class="marquee-number" data-stat="total">0</span>
+              <span class="marquee-label">TASKS</span>
+            </span>
+            <span class="marquee-separator">✦</span>
+            <span class="marquee-item">
+              <span class="marquee-number" data-stat="completed">0</span>
+              <span class="marquee-label">COMPLETED</span>
+            </span>
+            <span class="marquee-separator">✦</span>
+            <span class="marquee-item">
+              <span class="marquee-number" data-stat="pct">0%</span>
+              <span class="marquee-label">DONE</span>
+            </span>
+            <span class="marquee-separator">✦</span>
+            <span class="marquee-item">
+              <span class="marquee-number" data-stat="active">0</span>
+              <span class="marquee-label">ACTIVE</span>
+            </span>
+            <span class="marquee-separator">✦</span>
+            <span class="marquee-item">
+              <span class="marquee-number" data-stat="overdue">0</span>
+              <span class="marquee-label">OVERDUE</span>
+            </span>
+            <span class="marquee-separator">—</span>
+          </span>
+          <!-- Content block 2 (duplicate for seamless loop) -->
+          <span class="marquee-content" id="marqueeContent2" aria-hidden="true">
+            <span class="marquee-item">
+              <span class="marquee-number" data-stat="total">0</span>
+              <span class="marquee-label">TASKS</span>
+            </span>
+            <span class="marquee-separator">✦</span>
+            <span class="marquee-item">
+              <span class="marquee-number" data-stat="completed">0</span>
+              <span class="marquee-label">COMPLETED</span>
+            </span>
+            <span class="marquee-separator">✦</span>
+            <span class="marquee-item">
+              <span class="marquee-number" data-stat="pct">0%</span>
+              <span class="marquee-label">DONE</span>
+            </span>
+            <span class="marquee-separator">✦</span>
+            <span class="marquee-item">
+              <span class="marquee-number" data-stat="active">0</span>
+              <span class="marquee-label">ACTIVE</span>
+            </span>
+            <span class="marquee-separator">✦</span>
+            <span class="marquee-item">
+              <span class="marquee-number" data-stat="overdue">0</span>
+              <span class="marquee-label">OVERDUE</span>
+            </span>
+            <span class="marquee-separator">—</span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Progress Section ────────────────────────────────── -->
+    <section class="section progress-section reveal" id="progressSection">
+      <div class="container">
+        <div class="progress-display">
+          <span class="progress-pct" id="progressPct" aria-hidden="true">0</span>
+          <span class="progress-pct-symbol" aria-hidden="true">%</span>
+        </div>
+        <div class="progress-bar-container" role="progressbar"
+             aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"
+             aria-label="Task completion progress" id="progressBarWrap">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="progress-label">
+          <span id="progressText">0 OF 0 COMPLETED</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Task Input Area ─────────────────────────────────── -->
+    <section class="section input-section reveal">
+      <div class="container">
+        <form id="taskForm" class="task-form" autocomplete="off">
+          <div class="input-main">
+            <label for="taskInput" class="sr-only">New task description</label>
+            <input type="text" id="taskInput" class="input-hero"
+                   placeholder="WHAT NEEDS TO BE DONE?" maxlength="200">
+          </div>
+          <div class="input-controls">
+            <div class="input-group">
+              <label for="categorySelect" class="input-label">CATEGORY</label>
+              <select id="categorySelect" class="input-select">
+                <option value="">NONE</option>
+                <option value="study">STUDY</option>
+                <option value="internship">INTERNSHIP</option>
+                <option value="personal">PERSONAL</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label for="dueDateInput" class="input-label">DUE DATE</label>
+              <input type="date" id="dueDateInput" class="input-date">
+            </div>
+            <button type="submit" class="btn btn-primary btn-add" id="addBtn">
+              <span class="btn-icon" aria-hidden="true">✦</span> ADD TASK
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ── Filter + Search Bar ─────────────────────────────── -->
+    <section class="section filter-section reveal">
+      <div class="container">
+        <div class="filter-bar">
+          <div class="filter-pills" id="filterPills" role="tablist" aria-label="Filter tasks">
+            <button class="filter-pill active" data-filter="all"
+                    role="tab" aria-selected="true" type="button">ALL</button>
+            <button class="filter-pill" data-filter="active"
+                    role="tab" aria-selected="false" type="button">ACTIVE</button>
+            <button class="filter-pill" data-filter="completed"
+                    role="tab" aria-selected="false" type="button">COMPLETED</button>
+          </div>
+          <div class="filter-right">
+            <div class="search-container">
+              <label for="searchInput" class="sr-only">Search tasks</label>
+              <input type="text" id="searchInput" class="input-search"
+                     placeholder="SEARCH..." maxlength="100">
+              <button class="search-clear" id="searchClear"
+                      aria-label="Clear search" type="button" hidden>✕</button>
+            </div>
+            <div class="sort-container">
+              <label for="sortSelect" class="sr-only">Sort tasks</label>
+              <select id="sortSelect" class="input-sort">
+                <option value="dateAdded">NEWEST</option>
+                <option value="dueDate">DUE DATE</option>
+                <option value="category">CATEGORY</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Task List ───────────────────────────────────────── -->
+    <section class="section tasks-section">
+      <div class="container">
+        <div class="task-list" id="taskList" role="list" aria-live="polite">
+          <!-- Task cards rendered dynamically by script.js -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState">
+          <div class="empty-title" id="emptyTitle">NO TASKS YET</div>
+          <div class="empty-sub" id="emptySub">ADD ONE ABOVE</div>
+          <div class="empty-icon" aria-hidden="true">✦</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════
+       UNDO TOAST
+       ═══════════════════════════════════════════════════════ -->
+  <div class="toast" id="undoToast" role="alert" aria-live="assertive">
+    <span class="toast-text">TASK DELETED</span>
+    <button class="btn btn-ghost toast-undo" id="undoBtn" type="button">UNDO</button>
+    <span style="font-size: 0.55rem; color: var(--muted-fg); letter-spacing: 0.05em;">CTRL+Z</span>
+    <div class="toast-countdown" id="toastCountdown"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       FOOTER
+       ═══════════════════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-4);">
+      <span class="footer-text">TASKFLOW ✦ BUILT WITH PRECISION</span>
+      <span class="footer-text" style="opacity: 0.5;">
+        <kbd style="background: var(--muted); padding: 2px 6px; font-size: 0.6rem; font-family: var(--font-mono);">N</kbd> NEW TASK
+        &nbsp;·&nbsp;
+        <kbd style="background: var(--muted); padding: 2px 6px; font-size: 0.6rem; font-family: var(--font-mono);">/</kbd> SEARCH
+        &nbsp;·&nbsp;
+        <kbd style="background: var(--muted); padding: 2px 6px; font-size: 0.6rem; font-family: var(--font-mono);">DBL-CLICK</kbd> EDIT
+      </span>
+    </div>
+  </footer>
+
+  <script src="auth.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

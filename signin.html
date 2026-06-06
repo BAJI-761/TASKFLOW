@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sign In to TaskFlow — your kinetic task management app.">
+  <title>TaskFlow — Sign In</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Noise Texture Overlay -->
+  <svg class="noise-overlay" aria-hidden="true">
+    <title>Background texture</title>
+    <filter id="noiseFilter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#noiseFilter)"/>
+  </svg>
+
+  <header class="header landing-header">
+    <a href="index.html" class="header-logo" aria-label="TaskFlow Home">
+      TASKFLOW<span class="logo-dot">.</span>
+    </a>
+    <button class="theme-toggle" id="themeToggle" aria-label="Switch to light theme" type="button">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="square" aria-hidden="true">
+        <circle cx="12" cy="12" r="5"/>
+        <line x1="12" y1="1" x2="12" y2="3"/>
+        <line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/>
+        <line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="square" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+    </button>
+  </header>
+
+  <main class="auth-page reveal">
+    <div class="auth-container">
+      <div class="auth-header">
+        <h1 class="auth-title">
+          WELCOME<br>
+          <span class="accent">BACK.</span>
+        </h1>
+        <p style="color: var(--muted-fg); font-size: 0.9rem; margin-top: var(--space-3);">
+          Sign in to access your tasks and keep the momentum going.
+        </p>
+      </div>
+
+      <form id="signInForm" class="auth-form" autocomplete="on">
+        <div class="auth-group" id="emailGroup">
+          <label for="email" class="auth-label">EMAIL</label>
+          <input type="email" id="email" class="auth-input" placeholder="YOU@EXAMPLE.COM" required autocomplete="email">
+          <span class="auth-error-msg" id="emailError"></span>
+        </div>
+
+        <div class="auth-group" id="passwordGroup">
+          <label for="password" class="auth-label">PASSWORD</label>
+          <input type="password" id="password" class="auth-input" placeholder="••••••••" required autocomplete="current-password">
+          <button type="button" class="password-toggle" id="passwordToggle" aria-label="Show password">SHOW</button>
+          <span class="auth-error-msg" id="passwordError"></span>
+        </div>
+
+        <div class="auth-options">
+          <label class="auth-remember">
+            <input type="checkbox" id="rememberMe"> REMEMBER ME
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary auth-submit" id="submitBtn" style="position: relative;">
+          <span class="btn-icon" aria-hidden="true">✦</span> SIGN IN
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        DON'T HAVE AN ACCOUNT? <a href="signup.html" class="auth-link">SIGN UP →</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="auth.js"></script>
+  <script>
+    AUTH.requireGuest(); // Redirect to app if already logged in
+
+    const form = document.getElementById('signInForm');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const emailGroup = document.getElementById('emailGroup');
+    const passwordGroup = document.getElementById('passwordGroup');
+    const emailError = document.getElementById('emailError');
+    const passwordError = document.getElementById('passwordError');
+    const rememberMe = document.getElementById('rememberMe');
+    const themeToggle = document.getElementById('themeToggle');
+    const passwordToggle = document.getElementById('passwordToggle');
+    const submitBtn = document.getElementById('submitBtn');
+
+    // Password visibility toggle
+    passwordToggle.addEventListener('click', () => {
+      const isPassword = passwordInput.type === 'password';
+      passwordInput.type = isPassword ? 'text' : 'password';
+      passwordToggle.textContent = isPassword ? 'HIDE' : 'SHOW';
+      passwordToggle.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+    });
+
+    function showError(group, errorEl, msg) {
+      group.classList.add('has-error', 'shake');
+      errorEl.textContent = msg;
+      setTimeout(() => group.classList.remove('shake'), 300);
+    }
+
+    function clearErrors() {
+      emailGroup.classList.remove('has-error');
+      passwordGroup.classList.remove('has-error');
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      clearErrors();
+      
+      // Add loading state
+      submitBtn.classList.add('loading');
+      
+      // Simulate tiny delay for perceived UX quality
+      setTimeout(() => {
+        try {
+          AUTH.signIn(emailInput.value, passwordInput.value, rememberMe.checked);
+          window.location.href = 'app.html';
+        } catch (err) {
+          submitBtn.classList.remove('loading');
+          if (err.message === 'USER NOT FOUND') {
+            showError(emailGroup, emailError, err.message);
+          } else if (err.message === 'INVALID CREDENTIALS') {
+            showError(passwordGroup, passwordError, err.message);
+          }
+        }
+      }, 300);
+    });
+
+    emailInput.addEventListener('input', () => emailGroup.classList.remove('has-error'));
+    passwordInput.addEventListener('input', () => passwordGroup.classList.remove('has-error'));
+
+    // Theme logic
+    function applyTheme(theme) {
+      if (theme === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+    }
+    const savedTheme = localStorage.getItem('taskflow_theme') || 'dark';
+    applyTheme(savedTheme);
+    themeToggle.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'light' ? 'dark' : 'light';
+      applyTheme(next);
+      localStorage.setItem('taskflow_theme', next);
+    });
+    
+    // Reveal animation
+    setTimeout(() => document.querySelector('.reveal').classList.add('visible'), 50);
+    
+    // Auto-focus email input
+    setTimeout(() => emailInput.focus(), 400);
+  </script>
+</body>
+</html>

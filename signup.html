@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create your free TaskFlow account — start managing tasks with style.">
+  <title>TaskFlow — Sign Up</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <svg class="noise-overlay" aria-hidden="true">
+    <filter id="noiseFilter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#noiseFilter)"/>
+  </svg>
+
+  <header class="header landing-header">
+    <a href="index.html" class="header-logo" aria-label="TaskFlow Home">
+      TASKFLOW<span class="logo-dot">.</span>
+    </a>
+    <button class="theme-toggle" id="themeToggle" aria-label="Switch to light theme" type="button">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+        <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+    </button>
+  </header>
+
+  <main class="auth-page reveal">
+    <div class="auth-container">
+      <div class="auth-header">
+        <h1 class="auth-title">
+          JOIN THE<br>
+          <span class="accent">FLOW.</span>
+        </h1>
+        <p style="color: var(--muted-fg); font-size: 0.9rem; margin-top: var(--space-3);">
+          Create your free account in seconds. No credit card needed.
+        </p>
+      </div>
+
+      <form id="signUpForm" class="auth-form" autocomplete="on">
+        <div class="auth-group" id="nameGroup">
+          <label for="name" class="auth-label">FULL NAME</label>
+          <input type="text" id="name" class="auth-input" placeholder="JANE DOE" required autocomplete="name">
+          <span class="auth-error-msg" id="nameError"></span>
+        </div>
+
+        <div class="auth-group" id="emailGroup">
+          <label for="email" class="auth-label">EMAIL</label>
+          <input type="email" id="email" class="auth-input" placeholder="YOU@EXAMPLE.COM" required autocomplete="email">
+          <span class="auth-error-msg" id="emailError"></span>
+        </div>
+
+        <div class="auth-group" id="passwordGroup">
+          <label for="password" class="auth-label">PASSWORD</label>
+          <input type="password" id="password" class="auth-input" placeholder="MIN 6 CHARACTERS" required autocomplete="new-password" minlength="6">
+          <button type="button" class="password-toggle" id="passwordToggle" aria-label="Show password">SHOW</button>
+          <span class="auth-error-msg" id="passwordError"></span>
+          <!-- Password strength indicator -->
+          <div class="password-strength" id="passwordStrength" style="display: flex; gap: 3px; margin-top: 8px;">
+            <div class="strength-bar" style="flex: 1; height: 3px; background: var(--border); transition: background 0.3s;"></div>
+            <div class="strength-bar" style="flex: 1; height: 3px; background: var(--border); transition: background 0.3s;"></div>
+            <div class="strength-bar" style="flex: 1; height: 3px; background: var(--border); transition: background 0.3s;"></div>
+            <div class="strength-bar" style="flex: 1; height: 3px; background: var(--border); transition: background 0.3s;"></div>
+          </div>
+          <span id="strengthLabel" style="font-size: 0.6rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted-fg); margin-top: 4px; display: block;"></span>
+        </div>
+
+        <div class="auth-group" id="confirmGroup">
+          <label for="confirm" class="auth-label">CONFIRM PASSWORD</label>
+          <input type="password" id="confirm" class="auth-input" placeholder="••••••••" required autocomplete="new-password">
+          <span class="auth-error-msg" id="confirmError"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary auth-submit" id="submitBtn" style="position: relative;">
+          <span class="btn-icon" aria-hidden="true">✦</span> CREATE ACCOUNT
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        ALREADY HAVE AN ACCOUNT? <a href="signin.html" class="auth-link">SIGN IN →</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="auth.js"></script>
+  <script>
+    AUTH.requireGuest();
+
+    const form = document.getElementById('signUpForm');
+    const nameInput = document.getElementById('name');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const confirmInput = document.getElementById('confirm');
+    const passwordToggle = document.getElementById('passwordToggle');
+    const submitBtn = document.getElementById('submitBtn');
+    const strengthBars = document.querySelectorAll('.strength-bar');
+    const strengthLabel = document.getElementById('strengthLabel');
+
+    // Password visibility toggle
+    passwordToggle.addEventListener('click', () => {
+      const isPassword = passwordInput.type === 'password';
+      passwordInput.type = isPassword ? 'text' : 'password';
+      passwordToggle.textContent = isPassword ? 'HIDE' : 'SHOW';
+      passwordToggle.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+    });
+
+    // Password strength meter
+    passwordInput.addEventListener('input', () => {
+      const val = passwordInput.value;
+      let score = 0;
+      
+      if (val.length >= 6) score++;
+      if (val.length >= 10) score++;
+      if (/[A-Z]/.test(val) && /[a-z]/.test(val)) score++;
+      if (/[0-9]/.test(val) || /[^A-Za-z0-9]/.test(val)) score++;
+      
+      const colors = ['var(--danger)', 'var(--warning)', 'var(--info)', 'var(--success)'];
+      const labels = ['WEAK', 'FAIR', 'GOOD', 'STRONG'];
+      
+      strengthBars.forEach((bar, i) => {
+        bar.style.background = i < score ? colors[Math.min(score - 1, 3)] : 'var(--border)';
+      });
+      
+      strengthLabel.textContent = val.length > 0 ? labels[Math.min(score - 1, 3)] || '' : '';
+      strengthLabel.style.color = val.length > 0 && score > 0 ? colors[Math.min(score - 1, 3)] : 'var(--muted-fg)';
+    });
+
+    function showError(group, errorEl, msg) {
+      group.classList.add('has-error', 'shake');
+      errorEl.textContent = msg;
+      setTimeout(() => group.classList.remove('shake'), 300);
+    }
+
+    function clearErrors() {
+      document.querySelectorAll('.auth-group').forEach(g => g.classList.remove('has-error'));
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      clearErrors();
+      let hasError = false;
+
+      if (nameInput.value.trim().length < 2) {
+        showError(document.getElementById('nameGroup'), document.getElementById('nameError'), 'NAME TOO SHORT');
+        hasError = true;
+      }
+
+      if (passwordInput.value.length < 6) {
+        showError(document.getElementById('passwordGroup'), document.getElementById('passwordError'), 'MUST BE AT LEAST 6 CHARACTERS');
+        hasError = true;
+      }
+
+      if (passwordInput.value !== confirmInput.value) {
+        showError(document.getElementById('confirmGroup'), document.getElementById('confirmError'), 'PASSWORDS DO NOT MATCH');
+        hasError = true;
+      }
+
+      if (hasError) return;
+
+      // Add loading state
+      submitBtn.classList.add('loading');
+
+      setTimeout(() => {
+        try {
+          AUTH.signUp(nameInput.value, emailInput.value, passwordInput.value);
+          window.location.href = 'app.html';
+        } catch (err) {
+          submitBtn.classList.remove('loading');
+          if (err.message === 'EMAIL ALREADY REGISTERED') {
+            showError(document.getElementById('emailGroup'), document.getElementById('emailError'), err.message);
+          }
+        }
+      }, 300);
+    });
+
+    // Clear errors on input
+    nameInput.addEventListener('input', () => document.getElementById('nameGroup').classList.remove('has-error'));
+    emailInput.addEventListener('input', () => document.getElementById('emailGroup').classList.remove('has-error'));
+    passwordInput.addEventListener('input', () => document.getElementById('passwordGroup').classList.remove('has-error'));
+    confirmInput.addEventListener('input', () => document.getElementById('confirmGroup').classList.remove('has-error'));
+
+    // Theme logic
+    function applyTheme(theme) {
+      if (theme === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+    }
+    const themeToggle2 = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('taskflow_theme') || 'dark';
+    applyTheme(savedTheme);
+    themeToggle2.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'light' ? 'dark' : 'light';
+      applyTheme(next);
+      localStorage.setItem('taskflow_theme', next);
+    });
+    
+    // Reveal animation
+    setTimeout(() => document.querySelector('.reveal').classList.add('visible'), 50);
+    
+    // Auto-focus name input
+    setTimeout(() => nameInput.focus(), 400);
+  </script>
+</body>
+</html>

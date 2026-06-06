@@ -1,0 +1,281 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans); }
+  .wrap { padding: 1.5rem 0; max-width: 680px; }
+  h1 { font-size: 22px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 4px; }
+  .sub { font-size: 14px; color: var(--color-text-secondary); margin-bottom: 2rem; }
+  .section-title { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-tertiary); margin-bottom: 12px; }
+  .card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; margin-bottom: 12px; }
+  .row { display: flex; gap: 12px; margin-bottom: 12px; }
+  .row .card { flex: 1; margin-bottom: 0; }
+  .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 500; padding: 3px 10px; border-radius: 20px; }
+  .badge-green { background: var(--color-background-success); color: var(--color-text-success); }
+  .badge-blue { background: var(--color-background-info); color: var(--color-text-info); }
+  .badge-amber { background: var(--color-background-warning); color: var(--color-text-warning); }
+  .badge-red { background: var(--color-background-danger); color: var(--color-text-danger); }
+  .badge-gray { background: var(--color-background-secondary); color: var(--color-text-secondary); }
+  .card-label { font-size: 11px; font-weight: 500; color: var(--color-text-tertiary); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+  .card-title { font-size: 15px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 4px; }
+  .card-body { font-size: 13px; color: var(--color-text-secondary); line-height: 1.6; }
+  .step-row { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .step-row:last-child { border-bottom: none; }
+  .step-num { width: 24px; height: 24px; border-radius: 50%; background: var(--color-background-info); color: var(--color-text-info); font-size: 12px; font-weight: 500; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+  .step-content { flex: 1; }
+  .step-title { font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 3px; }
+  .step-desc { font-size: 13px; color: var(--color-text-secondary); line-height: 1.5; }
+  .feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .feat { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 10px 12px; }
+  .feat-title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 2px; display: flex; align-items: center; gap: 6px; }
+  .feat-desc { font-size: 12px; color: var(--color-text-secondary); line-height: 1.5; }
+  .divider { border: none; border-top: 0.5px solid var(--color-border-tertiary); margin: 1.5rem 0; }
+  .schema-block { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 12px 16px; font-family: var(--font-mono); font-size: 12px; color: var(--color-text-secondary); line-height: 1.8; margin-top: 8px; }
+  .schema-key { color: var(--color-text-info); }
+  .schema-val { color: var(--color-text-success); }
+  .schema-type { color: var(--color-text-warning); }
+  .file-tree { font-family: var(--font-mono); font-size: 13px; color: var(--color-text-secondary); line-height: 2; background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 12px 16px; }
+  .file-tree .folder { color: var(--color-text-primary); font-weight: 500; }
+  .file-tree .file { color: var(--color-text-secondary); }
+  .tip { background: var(--color-background-info); border-radius: var(--border-radius-md); padding: 10px 14px; font-size: 13px; color: var(--color-text-info); margin-top: 10px; display: flex; gap: 8px; align-items: flex-start; }
+  .warn { background: var(--color-background-warning); border-radius: var(--border-radius-md); padding: 10px 14px; font-size: 13px; color: var(--color-text-warning); margin-top: 8px; display: flex; gap: 8px; align-items: flex-start; }
+  .phase-bar { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+  .phase-pill { font-size: 12px; font-weight: 500; padding: 4px 12px; border-radius: 20px; border: 0.5px solid var(--color-border-secondary); color: var(--color-text-secondary); }
+  .phase-pill.active { background: var(--color-background-info); color: var(--color-text-info); border-color: transparent; }
+</style>
+<div class="wrap">
+  <h1>TaskFlow — Project Blueprint</h1>
+  <p class="sub">SAM AI Technologies Internship · Task 2 · Full Specification</p>
+
+  <!-- Tech Stack -->
+  <p class="section-title">Tech stack</p>
+  <div class="row" style="margin-bottom:1.5rem">
+    <div class="card" style="text-align:center">
+      <div style="font-size:22px;margin-bottom:4px"><i class="ti ti-file-code" aria-hidden="true"></i></div>
+      <div class="card-title" style="font-size:13px">HTML5</div>
+      <div class="card-body" style="font-size:12px">Semantic structure</div>
+    </div>
+    <div class="card" style="text-align:center">
+      <div style="font-size:22px;margin-bottom:4px"><i class="ti ti-brush" aria-hidden="true"></i></div>
+      <div class="card-title" style="font-size:13px">CSS3</div>
+      <div class="card-body" style="font-size:12px">Variables + transitions</div>
+    </div>
+    <div class="card" style="text-align:center">
+      <div style="font-size:22px;margin-bottom:4px"><i class="ti ti-brand-javascript" aria-hidden="true"></i></div>
+      <div class="card-title" style="font-size:13px">JavaScript</div>
+      <div class="card-body" style="font-size:12px">Vanilla ES6+</div>
+    </div>
+    <div class="card" style="text-align:center">
+      <div style="font-size:22px;margin-bottom:4px"><i class="ti ti-database" aria-hidden="true"></i></div>
+      <div class="card-title" style="font-size:13px">LocalStorage</div>
+      <div class="card-body" style="font-size:12px">Persistence layer</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Features -->
+  <p class="section-title">Core features <span class="badge badge-green" style="margin-left:6px">Required</span></p>
+  <div class="feature-grid">
+    <div class="feat">
+      <div class="feat-title"><i class="ti ti-plus" aria-hidden="true" style="color:var(--color-text-success)"></i> Add task</div>
+      <div class="feat-desc">Input field + Enter key or button. Trim whitespace, block empty submissions.</div>
+    </div>
+    <div class="feat">
+      <div class="feat-title"><i class="ti ti-trash" aria-hidden="true" style="color:var(--color-text-danger)"></i> Delete task</div>
+      <div class="feat-desc">Per-task delete button. Confirm on destructive action or use undo toast.</div>
+    </div>
+    <div class="feat">
+      <div class="feat-title"><i class="ti ti-check" aria-hidden="true" style="color:var(--color-text-info)"></i> Mark complete</div>
+      <div class="feat-desc">Checkbox or row click. Strikethrough + muted style on done tasks.</div>
+    </div>
+    <div class="feat">
+      <div class="feat-title"><i class="ti ti-database" aria-hidden="true" style="color:var(--color-text-warning)"></i> LocalStorage</div>
+      <div class="feat-desc">Save on every mutation. Load on page init. Handles empty/corrupt state.</div>
+    </div>
+  </div>
+
+  <p class="section-title" style="margin-top:1rem">Extra features <span class="badge badge-blue" style="margin-left:6px">Recommended</span></p>
+  <div class="feature-grid">
+    <div class="feat">
+      <div class="feat-title"><i class="ti ti-tag" aria-hidden="true" style="color:var(--color-text-info)"></i> Categories</div>
+      <div class="feat-desc">Study · Internship · Personal. Color-coded pill on each task card.</div>
+    </div>
+    <div class="feat">
+      <div class="feat-title"><i class="ti ti-calendar" aria-hidden="true" style="color:var(--color-text-warning)"></i> Due dates</div>
+      <div class="feat-desc">Date picker input. Highlight overdue tasks in red, due-today in amber.</div>
+    </div>
+    <div class="feat">
+      <div class="feat-title"><i class="ti ti-chart-bar" aria-hidden="true" style="color:var(--color-text-success)"></i> Progress bar</div>
+      <div class="feat-desc">Animated bar + "8/12 completed" counter. Updates live on toggle.</div>
+    </div>
+    <div class="feat">
+      <div class="feat-title"><i class="ti ti-filter" aria-hidden="true" style="color:var(--color-text-secondary)"></i> Filters</div>
+      <div class="feat-desc">All · Active · Completed pill tabs. Filters task list in real time.</div>
+    </div>
+    <div class="feat">
+      <div class="feat-title"><i class="ti ti-search" aria-hidden="true" style="color:var(--color-text-secondary)"></i> Search</div>
+      <div class="feat-desc">Live input filter. Highlight matching text in results. Clear button.</div>
+    </div>
+    <div class="feat">
+      <div class="feat-title"><i class="ti ti-moon" aria-hidden="true" style="color:var(--color-text-secondary)"></i> Dark mode</div>
+      <div class="feat-desc">CSS variable swap. Toggle persists in LocalStorage across sessions.</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- LocalStorage schema -->
+  <p class="section-title">LocalStorage schema</p>
+  <div class="card">
+    <div class="card-body">Each task is stored as a JSON object inside an array at the key <code>taskflow_tasks</code>. Theme preference lives at <code>taskflow_theme</code>.</div>
+    <div class="schema-block">
+[<br>
+&nbsp;&nbsp;{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="schema-key">"id"</span>: <span class="schema-val">1718000000000</span>,&nbsp;&nbsp;&nbsp;<span style="color:var(--color-text-tertiary)">// Date.now() timestamp</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="schema-key">"text"</span>: <span class="schema-val">"Complete internship task"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="schema-key">"completed"</span>: <span class="schema-type">false</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="schema-key">"category"</span>: <span class="schema-val">"internship"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="schema-key">"dueDate"</span>: <span class="schema-val">"2026-06-15"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="schema-key">"createdAt"</span>: <span class="schema-val">"2026-06-06T10:30:00"</span><br>
+&nbsp;&nbsp;}<br>
+]
+    </div>
+    <div class="tip"><i class="ti ti-info-circle" aria-hidden="true"></i> Always wrap <code>JSON.parse()</code> in a try-catch — if the stored data is corrupt, fall back to an empty array silently.</div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Page structure -->
+  <p class="section-title">Page sections & layout flow</p>
+  <div class="card">
+    <div class="step-row">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <div class="step-title">Header</div>
+        <div class="step-desc">App name "TaskFlow", dark/light mode toggle (right-aligned). Sticky on scroll.</div>
+      </div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <div class="step-title">Progress bar</div>
+        <div class="step-desc">Animated fill bar + "X of Y completed" label. Updates on every task change.</div>
+      </div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <div class="step-title">Task input area</div>
+        <div class="step-desc">Text field, category dropdown, date picker, Add button — all in one row. Collapses gracefully on mobile.</div>
+      </div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <div class="step-title">Filter + search bar</div>
+        <div class="step-desc">Filter pills (All / Active / Completed) left, search input right. Both filter the list simultaneously.</div>
+      </div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">5</div>
+      <div class="step-content">
+        <div class="step-title">Task list</div>
+        <div class="step-desc">Each card: checkbox, task text, category pill, due date badge, delete button. Completed tasks render with strikethrough + reduced opacity.</div>
+      </div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">6</div>
+      <div class="step-content">
+        <div class="step-title">Empty state</div>
+        <div class="step-desc">Show a friendly message ("No tasks yet — add one above!") when the list is empty or filtered to zero results.</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- File structure -->
+  <p class="section-title">File structure</p>
+  <div class="file-tree">
+    <div class="folder">📁 taskflow/</div>
+    <div style="padding-left:20px">
+      <div class="file">├── index.html&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:var(--color-text-tertiary)">← single page, all sections</span></div>
+      <div class="file">├── style.css&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:var(--color-text-tertiary)">← CSS variables, dark mode, components</span></div>
+      <div class="file">├── script.js&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:var(--color-text-tertiary)">← all app logic</span></div>
+      <div class="file">└── README.md&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:var(--color-text-tertiary)">← features, screenshots, setup</span></div>
+    </div>
+  </div>
+  <div class="warn" style="margin-top:8px"><i class="ti ti-alert-triangle" aria-hidden="true"></i> No frameworks. No npm. No build step. Plain files that open directly in a browser.</div>
+
+  <hr class="divider">
+
+  <!-- Build order -->
+  <p class="section-title">Recommended build order</p>
+  <div class="card">
+    <div class="phase-bar">
+      <div class="phase-pill active">1. HTML skeleton</div>
+      <div class="phase-pill active">2. CSS base + dark mode vars</div>
+      <div class="phase-pill active">3. Add task</div>
+      <div class="phase-pill active">4. Delete task</div>
+      <div class="phase-pill">5. Toggle complete</div>
+      <div class="phase-pill">6. LocalStorage save/load</div>
+      <div class="phase-pill">7. Filters</div>
+      <div class="phase-pill">8. Search</div>
+      <div class="phase-pill">9. Categories + due dates</div>
+      <div class="phase-pill">10. Progress bar</div>
+      <div class="phase-pill">11. Dark mode toggle</div>
+      <div class="phase-pill">12. Polish + README</div>
+    </div>
+    <div class="tip" style="margin-top:12px"><i class="ti ti-bulb" aria-hidden="true"></i> Test LocalStorage (step 6) immediately after step 5. Everything that comes after depends on it working correctly.</div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- CSS Dark mode -->
+  <p class="section-title">Dark mode strategy</p>
+  <div class="card">
+    <div class="card-body" style="margin-bottom:10px">Define all colours as CSS custom properties on <code>:root</code>, then override them inside a <code>[data-theme="dark"]</code> selector on <code>&lt;body&gt;</code>. Toggle the attribute with JavaScript and persist the choice to LocalStorage.</div>
+    <div class="schema-block">
+:root {<br>
+&nbsp;&nbsp;<span class="schema-key">--bg</span>: <span class="schema-val">#ffffff</span>;<br>
+&nbsp;&nbsp;<span class="schema-key">--surface</span>: <span class="schema-val">#f5f5f5</span>;<br>
+&nbsp;&nbsp;<span class="schema-key">--text</span>: <span class="schema-val">#1a1a1a</span>;<br>
+}<br>
+[data-theme="dark"] {<br>
+&nbsp;&nbsp;<span class="schema-key">--bg</span>: <span class="schema-val">#121212</span>;<br>
+&nbsp;&nbsp;<span class="schema-key">--surface</span>: <span class="schema-val">#1e1e1e</span>;<br>
+&nbsp;&nbsp;<span class="schema-key">--text</span>: <span class="schema-val">#e0e0e0</span>;<br>
+}
+    </div>
+  </div>
+
+  <!-- Standout tips -->
+  <hr class="divider">
+  <p class="section-title">Stand-out details that evaluators notice</p>
+  <div class="feature-grid">
+    <div class="feat">
+      <div class="feat-title"><i class="ti ti-sparkles" aria-hidden="true" style="color:var(--color-text-warning)"></i> Smooth animations</div>
+      <div class="feat-desc">Slide-in on add, fade-out on delete. Use CSS transitions, not JS timers.</div>
+    </div>
+    <div class="feat">
+      <div class="feat-title"><i class="ti ti-device-mobile" aria-hidden="true" style="color:var(--color-text-info)"></i> Mobile-responsive</div>
+      <div class="feat-desc">Stacked input row on small screens. Touch-friendly tap targets (≥44px).</div>
+    </div>
+    <div class="feat">
+      <div class="feat-title"><i class="ti ti-alarm" aria-hidden="true" style="color:var(--color-text-danger)"></i> Overdue highlight</div>
+      <div class="feat-desc">Red badge on tasks past their due date. Calculated fresh on each load.</div>
+    </div>
+    <div class="feat">
+      <div class="feat-title"><i class="ti ti-rotate" aria-hidden="true" style="color:var(--color-text-success)"></i> Undo delete</div>
+      <div class="feat-desc">Toast notification with a 5-second undo window before final removal.</div>
+    </div>
+    <div class="feat">
+      <div class="feat-title"><i class="ti ti-keyboard" aria-hidden="true" style="color:var(--color-text-secondary)"></i> Keyboard support</div>
+      <div class="feat-desc">Enter to add, Escape to clear input. Improves UX and shows attention to detail.</div>
+    </div>
+    <div class="feat">
+      <div class="feat-title"><i class="ti ti-sort-ascending" aria-hidden="true" style="color:var(--color-text-secondary)"></i> Sort options</div>
+      <div class="feat-desc">Sort by date added, due date, or category. Small dropdown in the filter bar.</div>
+    </div>
+  </div>
+</div>
